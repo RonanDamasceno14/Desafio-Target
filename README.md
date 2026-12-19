@@ -18,6 +18,16 @@ python Estoque.py
 python Juros.py
 ```
 
-Os exercícios de estoque e datas solicitam entrada no terminal. O estoque não persiste após o encerramento.
+Os exercícios de estoque e datas solicitam entrada no terminal. O estoque não persiste após o encerramento. Movimentações de quantidade zero ou saídas acima do saldo são rejeitadas.
+
+## Testes
+
+Na raiz do repositório, execute:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Os testes verificam movimentações de estoque válidas e inválidas, incluindo a importação do módulo sem abrir o menu interativo.
 
 [LinkedIn — Ronan Damasceno](https://www.linkedin.com/in/ronandamasceno14/)

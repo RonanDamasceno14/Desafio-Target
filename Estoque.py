@@ -40,6 +40,10 @@ def movimentar_estoque():
         print("Produto não encontrado!")
         return
 
+    if quantidade == 0:
+        print("Erro: Quantidade deve ser diferente de zero!")
+        return
+
     # Bloqueia saída maior do que o estoque
     if quantidade < 0 and abs(quantidade) > produto["estoque"]:
         print("Erro: Estoque insuficiente para essa saída!")
@@ -80,4 +84,5 @@ def menu():
 
 
 # Executa o menu principal
-menu()
+if __name__ == "__main__":
+    menu()
