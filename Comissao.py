@@ -59,22 +59,29 @@ def calcular_comissao(valor):
     else:
         return valor * 0.05
 
-# Dicionário com total de comissão por vendedor
-comissoes = {}
 
-# Processar vendas
-for venda in vendas:
-    vendedor = venda["vendedor"]
-    valor = venda["valor"]
-    comissao = calcular_comissao(valor)
 
-    # Exibir cada venda com sua comissão
-    print(f"Vendedor: {vendedor}, Venda: R${valor:.2f}, Comissão: R${comissao:.2f}")
+def main():
+    # Dicionário com total de comissão por vendedor
+    comissoes = {}
 
-    # Somar no total
-    comissoes[vendedor] = comissoes.get(vendedor, 0) + comissao
+    # Processar vendas
+    for venda in vendas:
+        vendedor = venda["vendedor"]
+        valor = venda["valor"]
+        comissao = calcular_comissao(valor)
 
-# Exibir totais
-print("\n--- Totais por Vendedor ---")
-for vendedor, comissao_total in comissoes.items():
-    print(f"{vendedor}: R$ {comissao_total:.2f}")
+        # Exibir cada venda com sua comissão
+        print(f"Vendedor: {vendedor}, Venda: R${valor:.2f}, Comissão: R${comissao:.2f}")
+
+        # Somar no total
+        comissoes[vendedor] = comissoes.get(vendedor, 0) + comissao
+
+    # Exibir totais
+    print("\n--- Totais por Vendedor ---")
+    for vendedor, comissao_total in comissoes.items():
+        print(f"{vendedor}: R$ {comissao_total:.2f}")
+
+
+if __name__ == "__main__":
+    main()
