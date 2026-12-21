@@ -28,6 +28,6 @@ Na raiz do repositório, execute:
 python -m unittest discover -s tests -v
 ```
 
-Os testes verificam movimentações de estoque válidas e inválidas, incluindo a importação do módulo sem abrir o menu interativo.
+Os testes verificam movimentações de estoque válidas e inválidas, os limites das faixas de comissão e a execução dos scripts sem efeitos de saída durante a importação.
 
 [LinkedIn — Ronan Damasceno](https://www.linkedin.com/in/ronandamasceno14/)
