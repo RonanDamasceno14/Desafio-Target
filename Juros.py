@@ -1,6 +1,10 @@
 from datetime import datetime
+from math import isfinite
 
 def calcular_juros(valor, data_vencimento):
+    if not isfinite(valor) or valor < 0:
+        return None, "❌ Valor inválido! Informe um número finito e não negativo."
+
     try:
         # Converter a data de vencimento para datetime
         data_vencimento = datetime.strptime(data_vencimento, "%d/%m/%Y")
@@ -18,6 +22,8 @@ def calcular_juros(valor, data_vencimento):
     # Calcular o valor dos juros
     multa_diaria = 0.025  # 2,5% ao dia
     juros = valor * multa_diaria * dias_atraso
+    if not isfinite(juros):
+        return None, "❌ Resultado fora do limite numérico."
 
     return juros, f"Juros calculados com base em {dias_atraso} dias de atraso."
 
@@ -33,7 +39,7 @@ def main():
 
     juros, mensagem = calcular_juros(valor, data_vencimento)
 
-    if juros is None:  # Erro de data
+    if juros is None:  # Entrada ou resultado inválido
         print(mensagem)
         return
 
